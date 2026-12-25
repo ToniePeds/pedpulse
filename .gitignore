@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Local environment variables
 .env.local
+
+# Story drafts and working papers stay on this computer until a clinician approves them
+/content/drafts/
+/docs/private/
