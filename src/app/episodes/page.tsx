@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabaseClient'
 import SiteHeader from '@/components/SiteHeader'
+import SiteFooter from '@/components/SiteFooter'
+import LegacyNote from '@/components/LegacyNote'
 import EpisodeCard from '@/components/EpisodeCard'
 
 export type Episode = {
@@ -25,6 +27,7 @@ export type Episode = {
 export default function EpisodesPage() {
   const [episodes, setEpisodes] = useState<Episode[]>([])
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
   const [tagFilter, setTagFilter] = useState<string>('all')
 
   useEffect(() => {
@@ -33,7 +36,7 @@ export default function EpisodesPage() {
       .select('*')
       .order('published_at', { ascending: false })
       .then(({ data, error }) => {
-        if (error) console.error(error.message)
+        if (error) setFailed(true)
         else setEpisodes(data || [])
         setLoading(false)
       })
@@ -47,53 +50,36 @@ export default function EpisodesPage() {
     <div className="min-h-screen flex flex-col bg-base text-foreground">
       <SiteHeader active="/episodes" />
 
-      {/* Hero */}
-      <section className="py-16 px-6 text-center max-w-3xl mx-auto">
-        <p className="text-teal-400 text-sm font-semibold tracking-widest uppercase mb-3">The Podcast</p>
-        <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">
-          Ward Rounds, <span className="text-teal-400">Unplugged</span>.
-        </h1>
-        <p className="text-muted text-base sm:text-lg">
-          Bite-sized episodes on the cases, controversies, and clinical pearls
-          that keep pediatrics interesting. Listen between shifts.
-        </p>
-      </section>
-
-      {/* Tag filter */}
-      <div className="flex gap-3 overflow-x-auto px-6 py-3 border-y border-border bg-base-alt backdrop-blur max-w-7xl mx-auto w-full">
-        {allTags.map((tag) => (
-          <button
-            key={tag}
-            onClick={() => setTagFilter(tag)}
-            className={`px-4 py-1.5 rounded-full text-sm whitespace-nowrap transition-colors ${
-              tagFilter === tag
-                ? 'bg-teal-500/20 text-teal-400 ring-1 ring-teal-400/30'
-                : 'bg-surface text-muted hover:text-foreground hover:bg-surface-hover'
-            }`}
-          >
-            {tag === 'all' ? 'All' : tag}
-          </button>
-        ))}
-      </div>
-
-      {/* Grid */}
-      <main className="flex-1 max-w-7xl mx-auto px-6 py-10 w-full">
+      <main id="content" className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 w-full">
+        <h1 className="text-4xl sm:text-6xl leading-[1.05]">Episodes</h1>
+        <p className="mt-5 mb-6 text-xl max-w-2xl">Short talks on pediatric topics, to listen to between shifts.</p>
+        <LegacyNote what="These episodes" />
+        {allTags.length > 2 && (
+          <div role="group" aria-label="Filter by topic" className="mt-8 flex flex-wrap gap-2">
+            {allTags.map((tag) => (
+              <button key={tag} type="button" aria-pressed={tagFilter === tag} onClick={() => setTagFilter(tag)}
+                className={`min-h-11 px-4 rounded-xl font-semibold capitalize ${tagFilter === tag ? 'btn-primary' : 'ring-1 ring-border-hover hover:bg-surface-hover'}`}>
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="mt-10">
         {loading ? (
-          <div className="p-12 rounded-2xl bg-card ring-1 ring-border text-center text-muted">Loading episodes…</div>
+          <div className="text-lg">Loading episodes…</div>
         ) : visibleEpisodes.length === 0 ? (
-          <div className="p-12 rounded-2xl bg-card ring-1 ring-border text-center text-muted">No episodes yet — check back soon.</div>
+          <div className="text-lg">{failed ? 'Episodes could not load. Check your connection and refresh.' : 'The first episodes are being recorded.'}</div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-2">
             {visibleEpisodes.map((ep) => (
               <EpisodeCard key={ep.id} slug={ep.slug} title={ep.title} summary={ep.summary_md} audioUrl={ep.audio_url} duration={ep.duration || ''} tag={ep.tag || 'Education'} coverImage={ep.cover_image_url} />
             ))}
           </div>
         )}
+        </div>
       </main>
 
-      <footer className="py-6 text-center text-xs text-faint border-t border-border">
-        © <span suppressHydrationWarning>{new Date().getFullYear()}</span> PedsPulse · Built with ❤️ & caffeine
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
