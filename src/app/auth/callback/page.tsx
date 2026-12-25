@@ -24,7 +24,7 @@ export default function AuthCallback() {
     <div className="min-h-screen flex items-center justify-center bg-base text-foreground">
       <div className="flex flex-col items-center gap-4">
         <div className="w-8 h-8 border-2 border-teal-400 border-t-transparent rounded-full animate-spin" />
-        <p className="text-gray-400 text-sm">Signing you in…</p>
+        <p className="text-muted text-sm">Signing you in…</p>
       </div>
     </div>
   )
