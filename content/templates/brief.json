@@ -1,0 +1,10 @@
+{
+  "question": "One answerable question: which children, what is done, compared with what, which outcome",
+  "specialty": "",
+  "whyNow": "",
+  "burden": [{ "statement": "", "sourceId": "s1", "where": "" }],
+  "scores": { "burden": 0, "preventable": 0, "evidence": 0, "feasibleWithLittle": 0, "neglected": 0, "reviewerAvailable": 0 },
+  "scoreNotes": "Each score is 0 to 3 with one sentence saying why. Scores rank our work. They are not a finding.",
+  "outOfScope": [],
+  "searchTerms": []
+}

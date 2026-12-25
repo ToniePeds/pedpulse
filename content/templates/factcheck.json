@@ -1,0 +1,1 @@
+{ "hash": "from: node scripts/story.mjs hash <slug>", "checkedBy": "story-fact-checker agent", "date": "YYYY-MM-DD", "verdicts": [{ "claim": "c1", "verdict": "supported | overstated | not supported | could not check", "note": "what the source says, and where" }], "unmarked": [], "result": "pass | fail" }

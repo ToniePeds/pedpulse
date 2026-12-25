@@ -1,0 +1,3 @@
+{ "searches": [{ "where": "PubMed", "terms": "", "date": "YYYY-MM-DD", "found": 0, "kept": 0 }],
+  "sources": [{ "id": "s1", "kind": "guideline | systematic review | trial | cohort | survey | official statistics", "title": "", "by": "", "year": 2026, "version": "edition, date or DOI version", "pmid": "", "doi": "", "url": "https://", "accessed": "YYYY-MM-DD", "read": "full text | abstract | official summary", "population": "", "findings": "", "limits": "", "certainty": "the source's own rating, and who gave it", "interests": "funding and declared conflicts, or: not stated in what was read" }],
+  "leftOut": [{ "title": "", "url": "", "why": "" }] }
