@@ -6,6 +6,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabaseClient';
+import { useAuth } from '@/context/AuthContext';
 
 // Define the shape of a case study
 interface Case {
@@ -22,6 +23,7 @@ interface ChatMsg {
 }
 
 export default function InteractiveCourseSection() {
+  const { session } = useAuth();
   const [cases, setCases] = useState<Case[]>([]);
   const [selectedCase, setSelectedCase] = useState<Case | null>(null);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
@@ -39,12 +41,7 @@ export default function InteractiveCourseSection() {
 
   const handleSelectCase = async (c: Case) => {
     setSelectedCase(c);
-    setMessages([
-      {
-        role: 'system',
-        content: `You are a pediatric teaching assistant. Guide the student on this case:\n${c.description}`
-      }
-    ]);
+    setMessages([]); // the server adds the case and the tutor instructions
   };
 
   const handleSend = async () => {
@@ -58,11 +55,14 @@ export default function InteractiveCourseSection() {
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: updated }),
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session?.access_token ?? ''}`,
+        },
+        body: JSON.stringify({ caseId: selectedCase.id, messages: updated }),
       });
-      const aiMsg: ChatMsg = await res.json();
-      setMessages(prev => [...prev, aiMsg]);
+      const reply = await res.json();
+      setMessages(prev => [...prev, res.ok ? (reply as ChatMsg) : { role: 'system', content: reply.error }]);
     } catch (err) {
       console.error('Chat error:', err);
     } finally {
