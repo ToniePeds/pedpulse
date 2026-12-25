@@ -1,0 +1,19 @@
+{
+  "note": "A plan, not a promise. Status is one of planned, drafting, in review, published. Order follows a working ranking by burden, preventability, evidence and what a ward with little can do. Change it when the evidence or the reviewers change.",
+  "updated": "2026-12-25",
+  "topics": [
+    { "specialty": "Newborn care", "question": "When should skin-to-skin care start for a small baby?", "constraint": "Few beds for mothers, few nurses at night", "status": "drafting" },
+    { "specialty": "Newborn care", "question": "Does regular practice on site help staff save babies who do not breathe at birth?", "constraint": "Staff who rotate, little time for training", "status": "planned" },
+    { "specialty": "Infectious disease", "question": "What does a malaria vaccine add to the protection children already have?", "constraint": "Reaching every child for every visit", "status": "planned" },
+    { "specialty": "Emergency and critical care", "question": "When a child with a severe febrile illness has poor circulation, what do fluids do?", "constraint": "No intensive care unit nearby", "status": "planned" },
+    { "specialty": "Nutrition", "question": "Can wasting be treated well closer to home?", "constraint": "Long journeys, supplies that run out", "status": "planned" },
+    { "specialty": "Haematology", "question": "What does it take to offer hydroxyurea to children with sickle cell disease?", "constraint": "Few laboratories, late diagnosis", "status": "planned" },
+    { "specialty": "Injury", "question": "Does supervised childcare prevent drowning?", "constraint": "Open water near home, parents at work", "status": "planned" },
+    { "specialty": "Cardiology", "question": "Can regular prevention slow early rheumatic heart disease?", "constraint": "Few echo machines, monthly visits for years", "status": "planned" },
+    { "specialty": "Respiratory", "question": "What changes when a small hospital has reliable oxygen and pulse oximetry?", "constraint": "Unsteady power, broken equipment", "status": "planned" },
+    { "specialty": "Oncology", "question": "What helps families finish cancer treatment?", "constraint": "Travel and lost income", "status": "planned" },
+    { "specialty": "Neurology", "question": "How can more children with epilepsy reach care?", "constraint": "Stigma, few specialists", "status": "planned" },
+    { "specialty": "Surgery and anaesthesia", "question": "Can a shared care plan help babies born with gastroschisis survive?", "constraint": "Late referral, no newborn surgical unit", "status": "planned" },
+    { "specialty": "Endocrinology", "question": "What keeps a child with type 1 diabetes alive where insulin is hard to get?", "constraint": "Cost, storage and distance", "status": "planned" }
+  ]
+}
