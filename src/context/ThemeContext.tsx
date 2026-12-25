@@ -1,8 +1,9 @@
 /* ----------------------------------------------------------------
    context/ThemeContext.tsx
    Toggles between light and dark mode.
-   Persists choice in localStorage; defaults to dark.
+   Persists choice in localStorage; defaults to light.
    Applies .dark class on <html> for Tailwind v4.
+   The script in app/layout.tsx applies it before first paint.
 ---------------------------------------------------------------- */
 'use client'
 
@@ -16,12 +17,12 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
+  theme: 'light',
   toggle: () => {},
 })
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark')
+  const [theme, setTheme] = useState<Theme>('light')
   const [mounted, setMounted] = useState(false)
 
   // Read from localStorage on mount

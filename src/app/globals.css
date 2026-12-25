@@ -1,6 +1,22 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Sturdy book faces already on phones and computers, so nothing extra to download. */
+  --font-display: Charter, 'Bitstream Charter', 'Sitka Text', 'Noto Serif', Cambria, Georgia, serif;
+}
+
+/* Colours come from Nina: plum glasses, lilac hoodie, marigold strings, mint hair tie.
+   Older pages ask for teal, rose and fuchsia; they get the same family here. */
+@theme {
+  --color-teal-200: #F6CDE6; --color-teal-300: #EFA9D3; --color-teal-400: #E08CC0; --color-teal-500: #A8437F;
+  --color-teal-600: #8A2A6A; --color-teal-800: #64184C; --color-teal-900: #4A1038;
+  --color-fuchsia-300: #EFA9D3; --color-fuchsia-400: #E08CC0; --color-fuchsia-500: #A8437F;
+  --radius-xl: 4px; --radius-2xl: 4px; --radius-3xl: 6px; --radius-lg: 4px;
+}
+
 /* Tell Tailwind v4 that dark: uses the .dark class */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -8,60 +24,57 @@
    Design tokens — light & dark
    ═══════════════════════════════════════════════ */
 :root {
-  /* Base surfaces */
-  --color-base:          #F8FAFC;
-  --color-base-alt:      #F1F5F9;
-  --color-surface:       rgba(0,0,0,0.03);
-  --color-surface-hover: rgba(0,0,0,0.06);
-  --color-foreground:    #0F172A;
-  --color-muted:         #64748B;
-  --color-faint:         #94A3B8;
-
-  /* Borders */
-  --color-border:        rgba(0,0,0,0.08);
-  --color-border-hover:  rgba(0,0,0,0.15);
-
-  /* Header */
-  --color-header:        rgba(248,250,252,0.85);
-
-  /* Cards */
-  --color-card:          rgba(0,0,0,0.02);
-  --color-card-hover:    rgba(0,0,0,0.04);
-
-  /* Prose overrides */
-  --color-prose-body:    #334155;
-  --color-prose-heading: #0F172A;
-
-  /* Audio player */
+  --color-base:          #FFFFFF;
+  --color-base-alt:      #F5EFFA;
+  --color-surface:       #F5EFFA;
+  --color-surface-hover: #EADFF4;
+  --color-foreground:    #2B1733;
+  --color-muted:         #5C4A66;
+  --color-faint:         #665470;
+  --color-accent:        #7A1F5C;
+  --color-late:          #B3261E;
+  --color-border:        #E3D7EC;
+  --color-border-hover:  #9A85A8;
+  --color-header:        #FFFFFF;
+  --color-card:          #FFFFFF;
+  --color-card-hover:    #F5EFFA;
+  --color-prose-body:    #2B1733;
+  --color-prose-heading: #2B1733;
+  --color-lilac:         #DCC8F1;
+  --color-mint:          #BFE5D2;
+  --color-sun:           #F7BE33;
+  --color-field-ink:     #2B1733;
+  --color-button:        #7A1F5C;
+  --color-button-ink:    #FFFFFF;
   --audio-scheme: light;
-
-  /* Misc */
-  --color-glass:         rgba(255,255,255,0.7);
+  --color-glass:         rgba(255,255,255,0.9);
 }
 
 .dark {
-  --color-base:          #050A12;
-  --color-base-alt:      #0B0F19;
-  --color-surface:       rgba(255,255,255,0.02);
-  --color-surface-hover: rgba(255,255,255,0.05);
-  --color-foreground:    #F1F5F9;
-  --color-muted:         #94A3B8;
-  --color-faint:         #475569;
-
-  --color-border:        rgba(255,255,255,0.05);
-  --color-border-hover:  rgba(255,255,255,0.15);
-
-  --color-header:        rgba(5,10,18,0.85);
-
-  --color-card:          rgba(255,255,255,0.02);
-  --color-card-hover:    rgba(255,255,255,0.04);
-
-  --color-prose-body:    #CBD5E1;
-  --color-prose-heading: #F1F5F9;
-
+  --color-base:          #1D1125;
+  --color-base-alt:      #281833;
+  --color-surface:       #281833;
+  --color-surface-hover: #372346;
+  --color-foreground:    #F5EDF9;
+  --color-muted:         #C9B8D3;
+  --color-faint:         #B8A5C4;
+  --color-accent:        #F0AAD6;
+  --color-late:          #FFB4AB;
+  --color-border:        #43304F;
+  --color-border-hover:  #9480A2;
+  --color-header:        #1D1125;
+  --color-card:          #22152B;
+  --color-card-hover:    #2E1C3A;
+  --color-prose-body:    #F5EDF9;
+  --color-prose-heading: #F5EDF9;
+  --color-lilac:         #4B3363;
+  --color-mint:          #29564A;
+  --color-sun:           #F7BE33;
+  --color-field-ink:     #F5EDF9;
+  --color-button:        #F7BE33;
+  --color-button-ink:    #2B1733;
   --audio-scheme: dark;
-
-  --color-glass:         rgba(0,0,0,0.5);
+  --color-glass:         rgba(29,17,37,0.9);
 }
 
 /* ═══════════════════════════════════════════════
@@ -81,45 +94,42 @@
 @utility ring-border     { --tw-ring-color: var(--color-border); }
 @utility ring-border-hover { --tw-ring-color: var(--color-border-hover); }
 @utility border-border   { border-color: var(--color-border); }
+@utility border-border-hover { border-color: var(--color-border-hover); }
+@utility text-accent     { color: var(--color-accent); }
+@utility text-late       { color: var(--color-late); }
+@utility btn-primary     { background-color: var(--color-button); color: var(--color-button-ink); }
+@utility bg-lilac        { background-color: var(--color-lilac); }
+@utility bg-mint         { background-color: var(--color-mint); }
+@utility bg-sun          { background-color: var(--color-sun); }
+@utility font-display    { font-family: var(--font-display); }
 
-/* ═══════════════════════════════════════════════
-   PedsPulse animations
-   ═══════════════════════════════════════════════ */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-.animate-spin-slow { animation: spin-slow 30s linear infinite; }
+/* Pastel accents were chosen for the dark theme. On light they fall below
+   readable contrast, so darken them in one place. */
+html:not(.dark) :is(.text-teal-300, .text-teal-400) { color: #7A1F5C; }
+html:not(.dark) .text-emerald-400 { color: #047857; }
+html:not(.dark) :is(.text-rose-300, .text-rose-400) { color: #BE123C; }
+html:not(.dark) .text-amber-400 { color: #92400E; }
+html:not(.dark) :is(.text-fuchsia-300, .text-violet-300) { color: #86198F; }
 
-@keyframes ecg-sweep {
-  0%   { stroke-dashoffset: 1000; }
-  60%  { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 0; }
-}
-.animate-ecg {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: ecg-sweep 3.5s ease-in-out infinite;
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
+
+/* The cloth. A kanga has a bold printed border round an open field. The tile is drawn here:
+   a seed between two leaves, with a row of stitches above and below. */
+.cloth {
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Crect width='48' height='28' fill='%235A1746'/%3E%3Cpath d='M24 4c7 4 7 16 0 20-7-4-7-16 0-20z' fill='%23F7BE33'/%3E%3Cpath d='M24 9c3 2 3 8 0 10-3-2-3-8 0-10z' fill='%235A1746'/%3E%3Cpath d='M0 6c9 1 14 5 14 8s-5 7-14 8zM48 6c-9 1-14 5-14 8s5 7 14 8z' fill='%23DCC8F1'/%3E%3Cpath d='M0 14h10M38 14h10' stroke='%235A1746' stroke-width='1.6'/%3E%3Cg fill='%23BFE5D2'%3E%3Ccircle cx='14' cy='4' r='1.4'/%3E%3Ccircle cx='34' cy='4' r='1.4'/%3E%3Ccircle cx='14' cy='24' r='1.4'/%3E%3Ccircle cx='34' cy='24' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  background: #5A1746 var(--tile) repeat-x center / 48px 28px;
+  height: 28px;
 }
 
-@keyframes blob-float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33%      { transform: translate(20px, -30px) scale(1.05); }
-  66%      { transform: translate(-15px, 20px) scale(0.95); }
-}
-.animate-blob { animation: blob-float 14s ease-in-out infinite; }
-
-@keyframes vital-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: 0.4; transform: scale(0.85); }
-}
-.animate-vital { animation: vital-pulse 1.2s ease-in-out infinite; }
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-up { animation: fade-up 0.7s ease-out both; }
+/* A story page */
+.story { font-family: var(--font-display); font-size: 1.1875rem; line-height: 1.7; }
+.story > * { margin: 0 0 1.25em; }
+.story h2 { font-size: 1.75rem; line-height: 1.2; margin: 2em 0 0.6em; }
+.story ul { list-style: disc; padding-left: 1.3em; }
+.story li { margin: 0.4em 0; }
+.story sup { line-height: 0; font: 600 0.8125rem var(--font-sans); }
+.story sup a { display: inline-block; min-width: 24px; padding: 6px 3px; text-align: center; color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+:target { scroll-margin-top: 6rem; background: var(--color-surface-hover); }
 
 /* ═══════════════════════════════════════════════
    Base styles
@@ -128,6 +138,20 @@ body {
   background-color: var(--color-base);
   color: var(--color-foreground);
   transition: background-color 0.3s, color 0.3s;
+}
+
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-ecg { stroke-dashoffset: 0; animation: none !important; }
 }
 
 /* Force dark color-scheme on audio player in dark mode */

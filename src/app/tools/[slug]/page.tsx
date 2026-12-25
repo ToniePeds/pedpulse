@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props) {
     .eq('status', 'published')
     .maybeSingle()
   return {
-    title: data?.title ? `${data.title} · PedsPulse Tools` : 'Tool · PedsPulse',
+    title: data?.title ?? 'Tool',
     description: data?.description ?? undefined,
   }
 }
@@ -71,7 +71,7 @@ export default async function ToolDetailPage({ params }: Props) {
           <div className="flex items-center gap-4 min-w-0">
             <Link
               href="/tools"
-              className="flex items-center gap-1 text-gray-400 hover:text-teal-300 text-sm shrink-0"
+              className="flex items-center gap-1 min-h-11 text-muted hover:text-foreground text-sm shrink-0"
             >
               <svg
                 className="w-4 h-4"
@@ -82,9 +82,9 @@ export default async function ToolDetailPage({ params }: Props) {
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
               </svg>
-              All Tools
+              All practice
             </Link>
-            <span className="text-gray-700">|</span>
+            <span className="text-muted">|</span>
             <div className="flex items-center gap-2 min-w-0">
               {tool.icon && <span className="text-xl shrink-0">{tool.icon}</span>}
               <h1 className="font-bold truncate">{tool.title}</h1>
@@ -95,16 +95,19 @@ export default async function ToolDetailPage({ params }: Props) {
               )}
             </div>
           </div>
-          <Link href="/" className="text-teal-300 font-bold text-sm shrink-0">
+          <Link href="/" className="inline-flex items-center min-h-11 text-teal-300 font-bold text-sm shrink-0">
             PedsPulse
           </Link>
         </div>
         {tool.description && (
-          <div className="max-w-7xl mx-auto px-6 pb-3 text-xs text-gray-500">
+          <div className="max-w-7xl mx-auto px-6 pb-3 text-xs text-muted">
             {tool.description}
           </div>
         )}
       </header>
+
+      <main id="content" className="flex-1 flex flex-col">
+      <p className="px-6 py-2 text-sm border-b border-border bg-base-alt">For study, not for prescribing. No clinical review is recorded. Check every dose against your local guideline.</p>
 
       {/* Sandboxed tool iframe — srcDoc when we have the HTML, src as fallback */}
       {html ? (
@@ -126,6 +129,7 @@ export default async function ToolDetailPage({ params }: Props) {
           loading="eager"
         />
       )}
+      </main>
     </div>
   )
 }

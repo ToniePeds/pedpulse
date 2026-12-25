@@ -7,7 +7,8 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import SiteHeader from '@/components/SiteHeader'
+import SiteFooter from '@/components/SiteFooter'
 import { supabase } from '@/lib/supabaseClient'
 import { isAdminEmail } from '@/lib/admin'
 
@@ -43,37 +44,17 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-base text-foreground">
-      {/* Header */}
-      <header className="border-b border-border">
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2 font-extrabold text-2xl bg-gradient-to-r from-teal-300 via-emerald-300 to-fuchsia-300 bg-clip-text text-transparent"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-7 h-7 text-teal-300"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2.2}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 12h3l2-6 4 12 2-6h7" />
-            </svg>
-            PedsPulse
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Login form */}
-      <div className="flex-1 flex items-center justify-center px-4">
+      <main id="content" className="flex-1 w-full max-w-md mx-auto px-4 py-16">
         <form
           onSubmit={handleLogin}
-          className="w-full max-w-md space-y-6 p-8 rounded-2xl bg-card ring-1 ring-border"
+          className="space-y-6"
         >
           <div>
-            <h1 className="text-2xl font-extrabold">Admin Login</h1>
-            <p className="mt-1 text-sm text-gray-400">
+            <h1 className="text-4xl">Admin Login</h1>
+            <p className="mt-3 text-lg">
               We&apos;ll send a magic link to your email.
             </p>
           </div>
@@ -83,34 +64,28 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="admin@example.com"
-            className="w-full px-4 py-3 bg-surface border border-border rounded-xl text-foreground focus:border-teal-400/50 focus:outline-none"
+            aria-label="Email address"
+            autoComplete="email"
+            className="w-full min-h-12 px-4 bg-surface border border-border-hover rounded-xl text-foreground placeholder:text-muted"
             required
           />
 
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 text-[#04131A] font-bold hover:shadow-lg hover:shadow-teal-500/30 transition"
+            className="w-full min-h-12 rounded-xl btn-primary font-bold"
           >
             Send Magic Link
           </button>
 
           {message && (
-            <p
-              className={`text-sm ${
-                message.startsWith('Error') || message.startsWith('This')
-                  ? 'text-rose-300'
-                  : 'text-teal-300'
-              }`}
-            >
+            <p role="status" className={message.startsWith('Error') || message.startsWith('This') ? 'text-late' : 'text-accent'}>
               {message}
             </p>
           )}
         </form>
-      </div>
+      </main>
 
-      <footer className="py-6 text-center text-xs text-gray-500 border-t border-border">
-        © <span suppressHydrationWarning>{new Date().getFullYear()}</span> PedsPulse
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

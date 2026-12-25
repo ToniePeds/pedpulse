@@ -1,0 +1,1 @@
+{ "claims": [{ "id": "c1", "text": "One sentence, one fact, in plain words", "sources": [{ "id": "s1", "where": "page, table or section" }], "certainty": "high | moderate | low | very low | not graded", "appliesTo": "exactly which children, where, compared with what", "uncertainty": "what this does not show" }] }
